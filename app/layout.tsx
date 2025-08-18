@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import { Marcellus, Urbanist } from "next/font/google";
 import "./globals.css";
 
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import { Toaster } from "@/components/ui/sonner";
+
 const marcellus = Marcellus({
   variable: "--font-marcellus",
   weight: ["400"],
@@ -29,7 +33,11 @@ export default function RootLayout({
       <body
         className={`${urbanist.variable} ${marcellus.variable} antialiased `}
       >
+        <Header />
         {children}
+        <Toaster richColors />
+
+        <Footer />
       </body>
     </html>
   );
