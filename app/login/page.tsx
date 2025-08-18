@@ -12,7 +12,7 @@ const LoginPage = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  const redirect = searchParams.get("redirect") || "/galeria";
+  const redirect = searchParams.get("redirect") || "/";
 
   const handleLogin = async (values: { email: string; password: string }) => {
     setLoading(true);
