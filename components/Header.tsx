@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { FaYoutube, FaInstagram, FaTwitter, FaFacebook } from "react-icons/fa";
 import { useAuthStore } from "@/contexts/AuthStore";
 import { Button } from "./ui/button";
+import Dropdown from "./Dropdown";
 
 const socials = [
   {
@@ -32,16 +33,15 @@ const socials = [
   }
 ]
 
-
-
 const Header = () => {
   const { isAuthenticated, logout, loading, user } = useAuthStore();
   const router = useRouter();
 
+  console.log(isAuthenticated);
   return (
     <header className="py-6 shadow-md">
       <div className="container mx-auto">
-        <div className="flex flex-col md:flex-row justify-between gap-6">
+        <div className="flex flex-col sm:flex-row justify-between gap-6">
           {/* logo & social icons */}
           <div className="flex items-center gap-5 justify-center xl:w-max">
             {/* logo */}
@@ -77,7 +77,7 @@ const Header = () => {
             <div className="">
               {/* Auth Section */}
               {isAuthenticated ? (
-                <div>dropdown</div>
+                <Dropdown />
               ) : (
                 <div>
                   <div className="flex items-center gap-2">

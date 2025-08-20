@@ -43,7 +43,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       }
 
       // Se registro foi bem-sucedido, verifica a sessão
-      await get().checkSession();
+      // await get().checkSession();
     } catch (error) {
       console.error("Registration error:", error);
       throw error;
@@ -83,6 +83,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
         method: "POST",
         credentials: "include",
       });
+      await get().checkSession();
     } catch (error) {
       console.error("Logout error:", error);
     } finally {
@@ -118,10 +119,8 @@ export const useAuthStore = create<AuthState>((set, get) => ({
         // Carrega a imagem de perfil via UserStore
         // const userStore = useUserStore.getState();
         // userStore.loadProfileImage(id);
-
         return true;
       }
-
       set({ isAuthenticated: false, user: null, loading: false });
       return false;
     } catch (error) {

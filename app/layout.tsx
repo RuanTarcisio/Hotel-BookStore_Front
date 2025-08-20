@@ -5,6 +5,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Toaster } from "@/components/ui/sonner";
+import { ClientSideInitializer } from "@/components/ClientSideInitializer";
 
 const marcellus = Marcellus({
   variable: "--font-marcellus",
@@ -33,11 +34,13 @@ export default function RootLayout({
       <body
         className={`${urbanist.variable} ${marcellus.variable} antialiased `}
       >
-        <Header />
-        {children}
-        <Toaster richColors />
+        <ClientSideInitializer>
+          <Header />
+          {children}
+          <Toaster richColors />
 
-        <Footer />
+          <Footer />
+        </ClientSideInitializer>
       </body>
     </html>
   );

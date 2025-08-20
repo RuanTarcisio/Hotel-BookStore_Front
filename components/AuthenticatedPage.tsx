@@ -22,7 +22,7 @@ export default function AuthenticatedPage({ children, loadingComponent, allowedR
         return;
       }
 
-      if (allowedRoles && user && !allowedRoles.includes(user.role)) {
+      if (allowedRoles && user && !user.roles?.some(role => allowedRoles.includes(role))) {
         router.push("/unauthorized"); // página de "acesso negado"
       }
     }

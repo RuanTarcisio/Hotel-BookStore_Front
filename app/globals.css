@@ -52,7 +52,7 @@
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
-   --color-primary-hover: var(--primary-hover);
+  --color-primary-hover: var(--primary-hover);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-tertiary: var(--tertiary);
@@ -94,8 +94,7 @@
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.129 0.042 264.695);
   --primary: #292836;
-  --primary-hover: #3e3d4a
-  --primary-foreground: oklch(0.984 0.003 247.858);
+  --primary-hover: #3e3d4a --primary-foreground: oklch(0.984 0.003 247.858);
   --secondary: #6b6a71;
   --tertiary: #faf5ef;
   --secondary-foreground: oklch(0.208 0.042 265.755);
@@ -123,7 +122,7 @@
   --sidebar-border: oklch(0.929 0.013 255.508);
   --sidebar-ring: oklch(0.704 0.04 256.788);
 
-   --breakpoint-sm: 640px;
+  --breakpoint-sm: 640px;
   --breakpoint-md: 768px;
   --breakpoint-lg: 1024px;
   --breakpoint-xl: 1280px;
@@ -172,6 +171,7 @@
   body {
     @apply font-secondary text-secondary
   }
+
   h1,
   h2,
   h3,
@@ -180,14 +180,16 @@
   h6 {
     @apply font-primary text-primary
   }
+
   .h1 {
-    @apply text-[54px] lg:text-[64px] uppercase tracking-[2px] leading-tight; 
+    @apply text-[54px] lg:text-[64px] uppercase tracking-[2px] leading-tight;
   }
+
   .h2 {
     @apply text-[50px]
   }
+
   .h3 {
     @apply text-[26px]
   }
 }
-
