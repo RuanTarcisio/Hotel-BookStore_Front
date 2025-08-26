@@ -1,2 +1,2 @@
-export { ProfileForm } from "./user";
+// export { ProfileForm } from "./user";
 export { LoginForm, RegisterForm } from "./auth";

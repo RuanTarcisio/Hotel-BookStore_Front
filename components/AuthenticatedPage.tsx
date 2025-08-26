@@ -1,19 +1,19 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuthStore } from "@/contexts/AuthStore";
 
 type Props = {
   children: React.ReactNode;
   loadingComponent?: React.ReactNode;
-  allowedRoles?: string[]; // <- define quais roles podem acessar
+  allowedRoles?: string[];
 };
 
 export default function AuthenticatedPage({ children, loadingComponent, allowedRoles }: Props) {
   const router = useRouter();
   const { isAuthenticated, loading, user } = useAuthStore();
-  // assumindo que seu AuthStore guarda algo como { user: { role: "ADMIN" } }
+  const [shouldRender, setShouldRender] = useState(false);
 
   useEffect(() => {
     if (!loading) {
@@ -23,12 +23,17 @@ export default function AuthenticatedPage({ children, loadingComponent, allowedR
       }
 
       if (allowedRoles && user && !user.roles?.some(role => allowedRoles.includes(role))) {
-        router.push("/unauthorized"); // página de "acesso negado"
+        router.push("/unauthorized");
+        return;
       }
+
+      // Só renderiza o conteúdo se passou por todas as verificações
+      setShouldRender(true);
     }
   }, [loading, isAuthenticated, user, allowedRoles, router]);
 
-  if (loading) {
+  // Não mostra nada enquanto verifica - evita o flash
+  if (loading || !shouldRender) {
     return (
       loadingComponent || (
         <div className="flex justify-center items-center h-screen">

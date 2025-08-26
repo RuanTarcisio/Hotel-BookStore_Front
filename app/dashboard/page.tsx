@@ -1,11 +1,12 @@
-import AuthenticatedPage from '@/components/AuthenticatedPage'
+import RouteGuard from '@/components/RouteGuard'
 import React from 'react'
 
 const Dashboard = () => {
-    return (
-        <AuthenticatedPage>
+    return (    <RouteGuard allowedRoles={['ROLE_ADMIN']}>
+
             <section className='min-h-[80vh]'>Dashboard Page</section>
-        </AuthenticatedPage>
+                </RouteGuard>
+
     )
 }
 

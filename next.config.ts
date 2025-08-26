@@ -7,7 +7,10 @@ const nextConfig: NextConfig = {
         protocol: "http",
         hostname: "localhost",
         port: "8080",
-        pathname: "/v1/rooms/**"
+        pathname: "/v1/**"
+      },
+      {protocol: 'https',
+        hostname: 'lh3.googleusercontent.com',
       }
     ]
   }

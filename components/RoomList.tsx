@@ -18,7 +18,6 @@ const RoomList = ({ rooms }: { rooms: any }) => {
     });
     setFilteredRooms(filtered);
   }, [roomType])
-  console.log(filteredRooms)
 
 
   return (
