@@ -7,53 +7,73 @@ import {
   SheetHeader,
   SheetTitle,
 } from "./ui/sheet";
-import { VisuallyHidden } from "@radix-ui/react-visually-hidden"
-
-import { FaBars } from "react-icons/fa";
+import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
+import { FaBars, FaYoutube, FaInstagram, FaTwitter, FaFacebook } from "react-icons/fa";
 import Link from "next/link";
 
+const socials = [
+  { name: "YouTube", icon: <FaYoutube />, url: "#" },
+  { name: "Instagram", icon: <FaInstagram />, url: "#" },
+  { name: "Facebook", icon: <FaFacebook />, url: "#" },
+  { name: "Twitter", icon: <FaTwitter />, url: "#" }
+];
+
 const navLinks = [
- 
-    { name: "Inicio", path: "/" },
-    { name: "Restaurante", path: "/services" },
-    { name: "Piscina", path: "/resume" },
-    { name: "Best deals", path: "/work" },
-    { name: "Contato", path: "/contact" },
-  
+  { name: "Inicio", path: "/" },
+  { name: "Restaurante", path: "/services" },
+  { name: "Piscina", path: "/resume" },
+  { name: "Best deals", path: "/work" },
+  { name: "Contato", path: "/contact" }
 ];
 
 const MobileNav = () => {
   return (
     <Sheet>
-      <SheetTrigger className="text-2xl text-primary items-center">
-        <FaBars className="" />
+      <SheetTrigger className="text-2xl text-primary">
+        <FaBars />
       </SheetTrigger>
-      <SheetContent side="left" className="flex justify-center items-center">
-         <SheetHeader>
-          {/* ✅ Ocultando o título visualmente, mas mantendo acessibilidade */}
+
+      <SheetContent side="left" className="flex flex-col justify-center items-center p-8">
+        <SheetHeader>
           <VisuallyHidden>
             <SheetTitle>Menu de navegação</SheetTitle>
           </VisuallyHidden>
         </SheetHeader>
-        <nav className="flex flex-col gap-8 text-center">
-          {navLinks.map((link, index) => {
-            return (
-              <Link 
-                key={index} 
-                href={link.path} 
-                className= "text-2xl font-primary hover:text-accent-hover transition-all"
-              >
-                {link.name}
-              </Link>
-            )
-          })}
+
+        {/* Links de Navegação */}
+        <nav className="flex flex-col gap-6 text-center mb-8">
+          {navLinks.map((link, index) => (
+            <Link
+              key={index}
+              href={link.path}
+              className="flex items-start text-2xl font-primary hover:text-accent-hover transition-colors"
+            >
+              {link.name}
+            </Link>
+          ))}
         </nav>
+
+        {/* Redes Sociais */}
+        <div className="flex gap-4 mt-8">
+          {socials.map((social, index) => (
+            <Link
+              key={index}
+              href={social.url}
+              target="_blank"
+              aria-label={social.name}
+              className="w-10 h-10 flex items-center justify-center rounded-full bg-accent text-white hover:bg-accent-hover transition-colors"
+            >
+              {social.icon}
+            </Link>
+          ))}
+        </div>
       </SheetContent>
     </Sheet>
-  )
-}
+  );
+};
 
-export default MobileNav
+export default MobileNav;
+
 
 // import { usePathname, useRouter } from "next/navigation";
 // import {

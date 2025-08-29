@@ -16,9 +16,9 @@ interface User {
 
 interface AuthState {
   isAuthenticated: boolean;
-  loading: boolean; // se estamos verificando sessão
+  loading: boolean;
   user: User | null;
-  lastChecked: number; // timestamp da última verificação (sucesso ou falha)
+  lastChecked: number;
   checkSession: (force?: boolean) => Promise<boolean>;
   login: (email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
@@ -28,15 +28,13 @@ interface AuthState {
 }
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080/v1";
-
-// variável de closure para evitar chamadas concorrentes
 let _pendingCheckSession: Promise<boolean> | null = null;
 
 export const useAuthStore = create<AuthState>()(
   persist(
     (set, get) => ({
       isAuthenticated: false,
-      loading: false,
+      loading: false, // ← Inicialmente false
       user: null,
       lastChecked: 0,
 
@@ -47,10 +45,7 @@ export const useAuthStore = create<AuthState>()(
             credentials: "include",
             body: formData,
           });
-          if (!res.ok) {
-            const txt = await res.text();
-            throw new Error(txt || "Falha ao registrar usuário");
-          }
+          if (!res.ok) throw new Error("Falha ao registrar");
           await get().checkSession(true);
         } catch (err) {
           console.error("Registration error:", err);
@@ -66,10 +61,7 @@ export const useAuthStore = create<AuthState>()(
             credentials: "include",
             body: JSON.stringify({ email, password }),
           });
-          if (!res.ok) {
-            const data = await res.json().catch(() => ({}));
-            throw new Error(data.message || "Falha no login");
-          }
+          if (!res.ok) throw new Error("Falha no login");
           await get().checkSession(true);
         } catch (err) {
           console.error("Login error:", err);
@@ -97,28 +89,28 @@ export const useAuthStore = create<AuthState>()(
           set({
             isAuthenticated: false,
             user: null,
-            loading: false,
+            loading: false, // ← Garante que loading seja false
             lastChecked: Date.now(),
           });
         }
       },
 
       checkSession: async (force = false) => {
-        const cacheTTL = 60_000; // 60s
+        const cacheTTL = 60_000;
         const now = Date.now();
         const last = get().lastChecked;
-        const alreadyAuthenticated = get().isAuthenticated;
 
-        // se já existe promise pendente, retorna ela
+        // Retorna se já está verificando
         if (_pendingCheckSession) return _pendingCheckSession;
 
-        // se não for force e cache ainda válido, retorna true/false sem chamar API
+        // Retorna cache se ainda é válido
         if (!force && now - last < cacheTTL) {
-          return alreadyAuthenticated;
+          return get().isAuthenticated;
         }
 
         _pendingCheckSession = (async () => {
-          set({ loading: true });
+          set({ loading: true }); // ← Inicia loading
+          
           try {
             const res = await fetch(`${API_URL}/users/check-session`, {
               credentials: "include",
@@ -129,7 +121,7 @@ export const useAuthStore = create<AuthState>()(
               set({
                 isAuthenticated: true,
                 user: { id, email, name, roles, profileImage },
-                loading: false,
+                loading: false, // ← Para loading com sucesso
                 lastChecked: Date.now(),
               });
               return true;
@@ -137,7 +129,7 @@ export const useAuthStore = create<AuthState>()(
               set({
                 isAuthenticated: false,
                 user: null,
-                loading: false,
+                loading: false, // ← Para loading com erro
                 lastChecked: Date.now(),
               });
               return false;
@@ -147,7 +139,7 @@ export const useAuthStore = create<AuthState>()(
             set({
               isAuthenticated: false,
               user: null,
-              loading: false,
+              loading: false, // ← Para loading com erro
               lastChecked: Date.now(),
             });
             return false;
@@ -168,6 +160,7 @@ export const useAuthStore = create<AuthState>()(
         user: state.user,
         lastChecked: state.lastChecked,
       }),
+      // Não persiste o estado loading!
     }
   )
 );

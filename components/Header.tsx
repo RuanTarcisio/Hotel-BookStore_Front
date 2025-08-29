@@ -1,4 +1,4 @@
-"use client";
+
 
 import Link from "next/link";
 import Image from "next/image";
@@ -40,74 +40,72 @@ const Header = () => {
   const router = useRouter();
 
   return (
-    <header className="py-4 shadow-md">
-      <div className="container mx-auto px-4">
-        <div className="flex flex-col sm:flex-row justify-between items-center gap-6">
-          {/* Logo & Social Icons */}
-          <div className="flex items-center gap-4 justify-center sm:justify-start w-full sm:w-auto">
-            {/* Logo */}
-            <Link href="/" className="flex-shrink-0">
-              <Image
-                src="/assets/logo.svg"
-                alt="Logo"
-                width={140}
-                height={140}
-                className="max-w-[120px] sm:max-w-[140px]"
-              />
+   <header className="py-4 shadow-md">
+  <div className="mx-auto px-4">
+    <div className="flex items-center justify-between gap-4">
+      
+      {/* 1 - Logo + Social */}
+      <div className="flex items-center px-14 gap-4">
+        <Link href="/" className="flex-shrink-0">
+          <Image
+            src="/assets/logo.svg"
+            alt="Logo"
+            width={140}
+            height={140}
+            className="max-w-[140px] sm:max-w-[140px]"
+          />
+        </Link>
+        <div className="hidden sm:block w-px h-10 bg-gray-300" />
+        <div className="hidden sm:flex gap-2">
+          {socials.map((social, index) => (
+            <Link
+              key={index}
+              href={social.url}
+              target="_blank"
+              aria-label={social.name}
+              className="bg-accent text-white rounded-full hover:bg-accent-hover transition-colors duration-300 w-8 h-8 flex items-center justify-center text-lg"
+            >
+              {social.icon}
             </Link>
-            {/* Separator */}
-            <div className="hidden sm:block w-[1px] h-[40px] bg-gray-300" />
-            {/* Social Icons */}
-            <div className="flex gap-2 justify-center sm:justify-start">
-              {socials.map((social, index) => (
-                <Link
-                  key={index}
-                  href={social.url}
-                  target="_blank"
-                  className="bg-accent text-white rounded-full hover:bg-accent-hover transition-colors duration-300 w-[32px] h-[32px] flex items-center justify-center text-lg"
-                  aria-label={social.name}
-                >
-                  {social.icon}
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          {/* Auth & Navigation */}
-          <div className="flex items-center justify-center gap-4 w-full sm:w-auto">
-            {isAuthenticated ? (
-              <Dropdown />
-            ) : (
-              <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
-                <Button
-                  variant="outline"
-                  onClick={() => router.push("/login")}
-                  className="border border-gray-300 bg-green-300 hover:bg-green-400 dark:border-gray-600 dark:text-white dark:bg-green-600 dark:hover:bg-green-800 w-full sm:w-auto"
-                >
-                  Entrar
-                </Button>
-                <Button
-                  onClick={() => router.push("/register")}
-                  className="bg-blue-400 text-white hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 w-full sm:w-auto"
-                >
-                  Registrar
-                </Button>
-              </div>
-            )}
-
-            {/* Mobile Nav */}
-            <div className="block sm:hidden">
-              <MobileNav />
-            </div>
-            {/* Desktop Nav */}
-            <div className="hidden sm:block">
-              {/* Add desktop navigation links here if needed */}   
-              <Nav />
-              </div>
-          </div>
+          ))}
         </div>
       </div>
-    </header>
+
+      {/* 2 - Navegação Desktop */}
+      <div className="hidden md:block">
+        <Nav />
+      </div>
+
+      {/* 3 - Autenticação + MobileNav */}
+      <div className="flex items-center gap-3">
+        {isAuthenticated ? (
+          <Dropdown />
+        ) : (
+          <div className="flex gap-2">
+            <Button
+              variant="outline"
+              onClick={() => router.push("/login")}
+              className="border border-gray-300 bg-green-300 hover:bg-green-400 dark:border-gray-600 dark:text-white dark:bg-green-600 dark:hover:bg-green-800"
+            >
+              Entrar
+            </Button>
+            <Button
+              onClick={() => router.push("/register")}
+              className="bg-blue-400 text-white hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600"
+            >
+              Registrar
+            </Button>
+          </div>
+        )}
+        {/* Mobile Navigation */}
+        <div className="block md:hidden">
+          <MobileNav />
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
   );
 
 };

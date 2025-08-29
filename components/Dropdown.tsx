@@ -21,7 +21,7 @@ const Dropdown = () => {
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <button className="flex items-center gap-3 p-2 rounded-md hover:bg-accent/10 transition cursor-pointer">
-          <Avatar className="w-10 h-10">
+          <Avatar className="w-12 h-12">
             <AvatarImage
               src={user?.profileImage || '/assets/avatar-placeholder.png'}
               alt={user?.name || 'Usuário'}

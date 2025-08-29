@@ -1,5 +1,19 @@
+import Reservation from "@/components/Reservation";
+import { useAuthStore } from "@/contexts/AuthStore";
 import Image from "next/image";
 import { TbArrowsMaximize, TbUsers } from "react-icons/tb";
+
+const getReservationsData =  async() => {
+  const res = await fetch(`http://localhost:8080/v1/reservation`, {
+    next: {
+      revalidate: 0,
+    },
+  });
+  if (!res.ok) {
+    throw new Error("Failed to fetch reservation data");
+  }
+  return res.json();
+}
 
 const getRoomData = async (id: number) => {
   const res = await fetch(`http://localhost:8080/v1/rooms/${id}`, {
@@ -10,12 +24,14 @@ const getRoomData = async (id: number) => {
   if (!res.ok) {
     throw new Error("Failed to fetch room data");
   }
-  return res.json();
+  return await res.json();
 };
 
 const RoomDetails = async ({ params }: { params: { id: number } }) => {
   const { id } = await params;
   const roomData = await getRoomData(id);
+  const reservationsData = await getReservationsData();
+
 
   return (
     <section className="min-h-[80vh]">
@@ -60,9 +76,8 @@ const RoomDetails = async ({ params }: { params: { id: number } }) => {
             </div>
           </div>
           {/* reservation */}
-          <div className="w-full lg:max-w-[360px] h-max bg-green-300">
-            reservation
-          </div>
+          <div className="w-full lg:max-w-[360px] h-max">
+            <Reservation reservations={reservationsData}/>          </div>
         </div>
       </div>
     </section>
